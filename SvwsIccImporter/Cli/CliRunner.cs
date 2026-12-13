@@ -58,6 +58,18 @@ public class CliRunner
                 Console.WriteLine($"[{actualViewModel.DisplayName}] {actualViewModel.BusyText}");
             };
         }
+
+        if (args.Length == 0 || args[0] == "--help" || args[0] == "-h" || args[0] == "-?")
+        {
+            command.Parse("-h").Invoke();
+            return 0;
+        }
+
+        if (args.Length == 0 | args[0] == "--version")
+        {
+            command.Parse("--version").Invoke();
+            return 0;
+        }
         
         var splashScreenViewModel = services.GetService<SplashScreenViewModel>();
         splashScreenViewModel.PropertyChanged += (sender, eventArgs) =>
@@ -81,12 +93,11 @@ public class CliRunner
             return 1;
         }
         
-        Console.WriteLine($"Aktuelles Schuljahr: {importViewModel.SelectedSection.Abschnitt}/{importViewModel.SelectedSection.Schuljahr}");
+        Console.WriteLine($"[Schuljahr] Aktuelles Schuljahr: {importViewModel.SelectedSection.Abschnitt}/{importViewModel.SelectedSection.Schuljahr}");
 
         Console.WriteLine("[Import] Starte Import...");
         importViewModel.ImportCommand.ExecuteAsync(null).Wait();
         
-        Console.WriteLine("Hello from Console.!");
         return 0;
     }
 
