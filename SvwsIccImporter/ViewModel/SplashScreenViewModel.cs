@@ -18,16 +18,14 @@ namespace SvwsIccImporter.ViewModel
         private readonly IRestClientFactory clientFactory;
         private readonly ISettingsManager settingsManager;
         private readonly IDialogHelper dialogHelper;
-        private readonly IWindowManager windowManager;
 
         #endregion
 
-        public SplashScreenViewModel(IRestClientFactory clientFactory, ISettingsManager settingsManager, IDialogHelper dialogHelper, IWindowManager windowManager)
+        public SplashScreenViewModel(IRestClientFactory clientFactory, ISettingsManager settingsManager, IDialogHelper dialogHelper)
         {
             this.clientFactory = clientFactory;
             this.settingsManager = settingsManager;
             this.dialogHelper = dialogHelper;
-            this.windowManager = windowManager;
         }
 
         public async Task Initialize()

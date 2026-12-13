@@ -20,6 +20,7 @@ public partial class App : Application
     {
         var collection = new ServiceCollection();
         collection.AddCommonServices();
+        collection.AddAvaloniaGuiService();
 
         services = collection.BuildServiceProvider();
 

@@ -10,7 +10,7 @@ namespace SvwsIccImporter.ViewModel.Import
 
         public string BusyText { get; }
 
-        public bool IsChecked { get; }
+        public bool IsChecked { set; get; }
 
         public Task<bool> RunAsync(Schuljahresabschnitt abschnitt);
         

@@ -12,6 +12,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using SvwsIccImporter.UI.Dialog;
 
 namespace SvwsIccImporter.ViewModel
 {
@@ -65,16 +66,18 @@ namespace SvwsIccImporter.ViewModel
         private readonly IRestClientFactory restClientFactory;
         private readonly ISettingsManager settingsManager;
         private readonly IIccImporterConfigurator importConfigurator;
+        private readonly IDialogHelper dialogHelper;
         private readonly IEnumerable<IImportTaskViewModel> importViewModels;
 
         #endregion
 
-        public ImportViewModel(IRestClientFactory restClientFactory, ISettingsManager settingsManager, IIccImporterConfigurator importConfigurator, IEnumerable<IImportTaskViewModel> importViewModels, SvwsViewModel svwsViewModel)
+        public ImportViewModel(IRestClientFactory restClientFactory, ISettingsManager settingsManager, IIccImporterConfigurator importConfigurator, IEnumerable<IImportTaskViewModel> importViewModels, SvwsViewModel svwsViewModel, IDialogHelper dialogHelper)
         {
             this.restClientFactory = restClientFactory;
             this.settingsManager = settingsManager;
             this.importConfigurator = importConfigurator;
             this.importViewModels = importViewModels;
+            this.dialogHelper = dialogHelper;
             SvwsViewModel = svwsViewModel;
 
             ObserveImportModels();
@@ -118,7 +121,14 @@ namespace SvwsIccImporter.ViewModel
             }
             catch (Exception ex)
             {
-                // TODO
+                await dialogHelper.ShowAsync(
+                    new ErrorDialog
+                    {
+                        Title = "Fehler",
+                        Header = "Fehler beim Abrufen des aktuellen Schuljahres",
+                        Content = "Beim Abrufen des aktuellen Schuljahres ist ein Fehler aufgetreten",
+                        Exception = ex
+                    });
             }
         }
 
