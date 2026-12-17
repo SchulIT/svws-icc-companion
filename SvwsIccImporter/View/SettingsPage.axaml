@@ -146,10 +146,10 @@
                              </Grid>
                          </controls:FASettingsExpander.Header>
 
-                         <controls:FASettingsExpanderItem>
-                            <ToggleSwitch IsChecked="{Binding Settings.LogHttpRequests, Mode=TwoWay}">
-                                Logge alle HTTP-Anfragen und -antworten
-                            </ToggleSwitch>
+                         <controls:FASettingsExpanderItem Content="Logge alle HTTP-Anfragen und -antworten">
+                            <controls:FASettingsExpanderItem.Footer>
+                                <ToggleSwitch IsChecked="{Binding Settings.LogHttpRequests, Mode=TwoWay}" OnContent="Ein" OffContent="Aus" />
+                            </controls:FASettingsExpanderItem.Footer>
                          </controls:FASettingsExpanderItem>
 
                          <controls:FASettingsExpanderItem Content="Logging-Ordner (muss beschreibbar sein)" IsEnabled="{Binding Settings.LogHttpRequests}">
