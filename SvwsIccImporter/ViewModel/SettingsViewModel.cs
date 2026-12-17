@@ -1,15 +1,15 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Platform.Storage;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SvwsIccImporter.Service;
 using SvwsIccImporter.Settings;
 using SvwsIccImporter.UI.Dialog;
 using SvwsIccImporter.ViewModel.Form;
+using SvwsIccImporter.ViewModel.Import;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-using SvwsIccImporter.ViewModel.Import;
 
 namespace SvwsIccImporter.ViewModel
 {
@@ -40,6 +40,8 @@ namespace SvwsIccImporter.ViewModel
 
         public AsyncRelayCommand SaveSettingsCommand { get; private set; }
 
+        public AsyncRelayCommand ChooseLoggingDirectoryCommand { get; private set; }
+
         #endregion
 
         #region Services
@@ -48,19 +50,22 @@ namespace SvwsIccImporter.ViewModel
         private readonly IDialogHelper dialogHelper;
         private readonly IHttpClientFactory httpClientFactory;
         private readonly IRestClientFactory restClientFactory;
+        private readonly IStorageProvider storageProvider;
 
         #endregion
 
-        public SettingsViewModel(ISettingsManager settingsManager, IDialogHelper dialogHelper, IHttpClientFactory httpClientFactory, IRestClientFactory restClientFactory, IEnumerable<IImportTaskViewModel> importViewModels)
+        public SettingsViewModel(ISettingsManager settingsManager, IDialogHelper dialogHelper, IHttpClientFactory httpClientFactory, IRestClientFactory restClientFactory, IEnumerable<IImportTaskViewModel> importViewModels, IStorageProvider storageProvider)
         {
             this.settingsManager = settingsManager;
             this.dialogHelper = dialogHelper;
             this.httpClientFactory = httpClientFactory;
             this.restClientFactory = restClientFactory;
+            this.storageProvider = storageProvider;
             ImportViewModels = importViewModels;
 
             TestConnectionCommand = new AsyncRelayCommand(TestConnectionAsync, CanTest);
             SaveSettingsCommand = new AsyncRelayCommand(SaveAsync, CanSave);
+            ChooseLoggingDirectoryCommand = new AsyncRelayCommand(ChooseLoggingDirectoryAsync);
 
             Settings.PropertyChanged += delegate
             {
@@ -72,6 +77,19 @@ namespace SvwsIccImporter.ViewModel
                 TestConnectionCommand?.NotifyCanExecuteChanged();
                 SaveSettingsCommand?.NotifyCanExecuteChanged();
             };
+        }
+
+        private async Task ChooseLoggingDirectoryAsync()
+        {
+            var pickedFolders = await storageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { AllowMultiple = false });
+
+            if (pickedFolders.Count == 0)
+            {
+                return;
+            }
+
+            var folder = pickedFolders.First();
+            Settings.LoggingDirectory = folder.Path.LocalPath;
         }
 
         private async Task SaveAsync()
@@ -99,11 +117,14 @@ namespace SvwsIccImporter.ViewModel
                     settings.Importer.DisabledImporters.Add(disabledImporter.Identifier);
                 }
 
+                settings.LogHttpRequests = Settings.LogHttpRequests;
+                settings.LoggingDirectory = Settings.LoggingDirectory;
+
                 await settingsManager.SaveSettingsAsync();
             }
             catch (Exception ex)
             {
-                dialogHelper.ShowAsync(new ErrorDialog
+                await dialogHelper.ShowAsync(new ErrorDialog
                 {
                     Title = "Fehler",
                     Header = "Fehler beim Speichern",
@@ -192,6 +213,9 @@ namespace SvwsIccImporter.ViewModel
                     Settings.DisabledImporters.Add(importViewModel);
                 }
             }
+
+            Settings.LogHttpRequests = settingsManager.Settings.LogHttpRequests;
+            Settings.LoggingDirectory = settingsManager.Settings.LoggingDirectory;
         }
     }
 }

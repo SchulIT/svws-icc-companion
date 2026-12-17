@@ -17,10 +17,11 @@ namespace SvwsIccImporter.DependencyInjection
         {
             collection.AddSingleton<ISettingsManager, JsonSettingsManager>();
             
-            collection.AddSingleton<IDispatcherHelper, DispatcherHelper>(); // TODO
+            collection.AddSingleton<IDispatcherHelper, DispatcherHelper>();
             collection.AddSingleton<IRestClientFactory, RestClientFactory>();
-            collection.AddSingleton<IHttpClientFactory, HttpClientFactory>();
+            collection.AddSingleton<Service.IHttpClientFactory, Service.HttpClientFactory>();
             collection.AddSingleton<IIccImporterConfigurator, IccImporterConfigurator>();
+            collection.AddSingleton<SchulIT.IccImport.IHttpClientFactory, IccImport.HttpClientFactory>();
             collection.AddSingleton<IIccImporter, IccImporter>();
             collection.AddSingleton<ICachedUnterrichtResolver, CachedUnterrichtResolver>();
             collection.AddSingleton<IIdResolver, IdResolver>();

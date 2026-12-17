@@ -9,5 +9,8 @@ namespace SvwsIccImporter.Settings
 
         [JsonProperty("token")]
         public string? Token { get; set; } = null;
+
+        [JsonProperty("ignore_certificate_warnings")]
+        public bool IgnoreCertificateWarnings { get; set; } = false;
     }
 }

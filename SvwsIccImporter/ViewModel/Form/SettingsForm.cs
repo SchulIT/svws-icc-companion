@@ -36,6 +36,12 @@ namespace SvwsIccImporter.ViewModel.Form
         [ObservableProperty]
         private bool ignoreCertificateWarnings = false;
 
+        [ObservableProperty]
+        private bool logHttpRequests = false;
+
+        [ObservableProperty]
+        private string? loggingDirectory = string.Empty;
+
         public ObservableCollection<IImportTaskViewModel> DisabledImporters { get; } = [ ];
     }
 }

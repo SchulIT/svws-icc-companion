@@ -128,6 +128,44 @@
                              </controls:FASettingsExpanderItem.Footer>
                          </controls:FASettingsExpanderItem>
                      </controls:FASettingsExpander>
+
+                     <controls:FASettingsExpander IsExpanded="True" Margin="0,0,0,10">
+                         <controls:FASettingsExpander.Header>
+                             <Grid>
+                                 <Grid.ColumnDefinitions>
+                                     <ColumnDefinition Width="*" />
+                                     <ColumnDefinition Width="Auto" />
+                                     <ColumnDefinition Width="Auto" />
+                                 </Grid.ColumnDefinitions>
+
+                                 <TextBlock VerticalAlignment="Center">HttpClient-Einstellungen</TextBlock>
+
+                                 <Button Grid.Column="2"  Margin="0,0,10,0" Command="{Binding SaveSettingsCommand}">
+                                     Einstellungen speichern
+                                 </Button>
+                             </Grid>
+                         </controls:FASettingsExpander.Header>
+
+                         <controls:FASettingsExpanderItem>
+                            <ToggleSwitch IsChecked="{Binding Settings.LogHttpRequests, Mode=TwoWay}">
+                                Logge alle HTTP-Anfragen und -antworten
+                            </ToggleSwitch>
+                         </controls:FASettingsExpanderItem>
+
+                         <controls:FASettingsExpanderItem Content="Logging-Ordner (muss beschreibbar sein)" IsEnabled="{Binding Settings.LogHttpRequests}">
+                            <controls:FASettingsExpanderItem.Footer>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{Binding Settings.LoggingDirectory}" Margin="0,0,5,0" VerticalAlignment="Center"></TextBlock>
+                                    <Button Command="{Binding ChooseLoggingDirectoryCommand}" Grid.Column="1">Ordner auswählen</Button>
+                                </Grid>
+                            </controls:FASettingsExpanderItem.Footer>
+                         </controls:FASettingsExpanderItem>
+                     </controls:FASettingsExpander>
                  </StackPanel>
              </ScrollViewer>
 </ContentPage>

@@ -1,4 +1,7 @@
-﻿using System;
+﻿using SvwsIccImporter.Http;
+using SvwsIccImporter.Settings;
+using System;
+using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -7,17 +10,30 @@ namespace SvwsIccImporter.Service
 {
     public class HttpClientFactory : IHttpClientFactory
     {
+        private readonly ISettingsManager settingsManager;
+        
+        public HttpClientFactory(ISettingsManager settingsManager)
+        {   
+            this.settingsManager = settingsManager;
+        }
+
+
         public HttpClient CreateHttpClient(string username, string password, bool ignoreCertificateWarnings)
         {
             var client = new HttpClient();
+            var handler = new HttpClientHandler();
 
             if (ignoreCertificateWarnings)
             {
-                var handler = new HttpClientHandler();
                 handler.ClientCertificateOptions = ClientCertificateOption.Manual;
                 handler.ServerCertificateCustomValidationCallback = (_, _, _, _) => { return true; };
+            }
 
-                client = new HttpClient(handler);
+            client = new HttpClient(handler);
+
+            if (settingsManager.Settings.LogHttpRequests && !string.IsNullOrEmpty(settingsManager.Settings.LoggingDirectory) && Directory.Exists(settingsManager.Settings.LoggingDirectory))
+            {
+                client = new HttpClient(new LogRequestHandler(handler, settingsManager.Settings.LoggingDirectory));
             }
 
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{username}:{password}")));

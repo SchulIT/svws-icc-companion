@@ -82,6 +82,17 @@ public class CliRunner
             Console.WriteLine($"[SplashScreen] {splashScreenViewModel.ProgressText}");
         };
         splashScreenViewModel.Initialize().Wait();
+
+        var svwsViewModel = services.GetService<SvwsViewModel>();
+        Console.WriteLine($"[SVWS] Hole Schulinfos aus SVWS-Datenbank");
+        svwsViewModel.LoadSchoolInformation().Wait();
+        Console.WriteLine($"[SVWS] Schulname: {svwsViewModel.SchoolName} / Server-Version: {svwsViewModel.ServerVersion}");
+
+        if (!svwsViewModel.IsSupportedVersion)
+        {
+            Console.Error.WriteLine("[SVWS] Die Server-Version wird nicht unterstützt. Bitte den SVWS-ICC-Importer aktualisieren.");
+            Environment.Exit(1);
+        }
         
         var importViewModel = services.GetService<ImportViewModel>();
         Console.WriteLine("[Schuljahr] Frage aktuelles Schuljahr ab");

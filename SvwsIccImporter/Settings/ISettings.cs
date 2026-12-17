@@ -7,5 +7,9 @@
         public ISvwsSettings Svws { get; }
         
         public IImporterSettings Importer { get; }
+
+        public bool LogHttpRequests { get; set; }
+
+        public string? LoggingDirectory { get; set; }
     }
 }
