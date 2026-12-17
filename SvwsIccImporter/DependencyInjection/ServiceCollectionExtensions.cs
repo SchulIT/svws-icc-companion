@@ -22,6 +22,7 @@ namespace SvwsIccImporter.DependencyInjection
             collection.AddSingleton<Service.IHttpClientFactory, Service.HttpClientFactory>();
             collection.AddSingleton<IIccImporterConfigurator, IccImporterConfigurator>();
             collection.AddSingleton<SchulIT.IccImport.IHttpClientFactory, IccImport.HttpClientFactory>();
+            collection.AddSingleton<ILogger, NullLogger>();
             collection.AddSingleton<IIccImporter, IccImporter>();
             collection.AddSingleton<ICachedUnterrichtResolver, CachedUnterrichtResolver>();
             collection.AddSingleton<IIdResolver, IdResolver>();
