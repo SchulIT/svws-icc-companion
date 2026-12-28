@@ -5,6 +5,7 @@ using SvwsIccImporter.UI;
 using SvwsIccImporter.UI.Dialog;
 using System;
 using System.Threading.Tasks;
+using SvwsIccImporter.SvwsClient;
 
 namespace SvwsIccImporter.ViewModel
 {

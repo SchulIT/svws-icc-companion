@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using SvwsClient.Tool;
+using SvwsIccImporter.SvwsClient;
 
 namespace SvwsIccImporter.ViewModel.Import
 {

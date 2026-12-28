@@ -1,7 +1,7 @@
-﻿using SchulIT.SvwsClient;
-using System.Net.Http;
+﻿using System.Net.Http;
+using SchulIT.SvwsClient;
 
-namespace SvwsIccImporter.Service
+namespace SvwsIccImporter.SvwsClient
 {
     public interface IRestClientFactory
     {

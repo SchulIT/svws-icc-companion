@@ -9,6 +9,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Xml;
+using SvwsIccImporter.SvwsClient;
 
 namespace SvwsIccImporter.ViewModel.Import
 {

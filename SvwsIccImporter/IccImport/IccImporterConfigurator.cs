@@ -1,7 +1,8 @@
 ﻿using SchulIT.IccImport;
+using SvwsIccImporter.Service;
 using SvwsIccImporter.Settings;
 
-namespace SvwsIccImporter.Service
+namespace SvwsIccImporter.IccImport
 {
     public class IccImporterConfigurator : IIccImporterConfigurator
     {

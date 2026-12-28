@@ -2,12 +2,16 @@
 using Microsoft.Extensions.DependencyInjection;
 using SchulIT.IccImport;
 using SvwsClient.Tool.Unterricht;
+using SvwsIccImporter.IccImport;
 using SvwsIccImporter.Service;
 using SvwsIccImporter.Settings;
+using SvwsIccImporter.SvwsClient;
 using SvwsIccImporter.UI;
 using SvwsIccImporter.View;
 using SvwsIccImporter.ViewModel;
 using SvwsIccImporter.ViewModel.Import;
+using HttpClientFactory = SvwsIccImporter.SvwsClient.HttpClientFactory;
+using IHttpClientFactory = SvwsIccImporter.SvwsClient.IHttpClientFactory;
 
 namespace SvwsIccImporter.DependencyInjection
 {
@@ -19,7 +23,7 @@ namespace SvwsIccImporter.DependencyInjection
             
             collection.AddSingleton<IDispatcherHelper, DispatcherHelper>();
             collection.AddSingleton<IRestClientFactory, RestClientFactory>();
-            collection.AddSingleton<Service.IHttpClientFactory, Service.HttpClientFactory>();
+            collection.AddSingleton<IHttpClientFactory, HttpClientFactory>();
             collection.AddSingleton<IIccImporterConfigurator, IccImporterConfigurator>();
             collection.AddSingleton<SchulIT.IccImport.IHttpClientFactory, IccImport.HttpClientFactory>();
             collection.AddSingleton<ILogger, NullLogger>();

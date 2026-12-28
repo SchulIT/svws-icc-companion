@@ -8,6 +8,7 @@ using SvwsIccImporter.UI.Dialog;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using SvwsIccImporter.SvwsClient;
 
 namespace SvwsIccImporter.ViewModel.Import
 {

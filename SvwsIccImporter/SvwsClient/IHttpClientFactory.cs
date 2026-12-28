@@ -1,6 +1,6 @@
 ﻿using System.Net.Http;
 
-namespace SvwsIccImporter.Service
+namespace SvwsIccImporter.SvwsClient
 {
     public interface IHttpClientFactory
     {

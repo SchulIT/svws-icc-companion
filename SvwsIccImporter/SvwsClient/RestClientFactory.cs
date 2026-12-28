@@ -1,9 +1,9 @@
-﻿using SchulIT.SvwsClient;
-using SvwsIccImporter.Settings;
-using System;
+﻿using System;
 using System.Net.Http;
+using SchulIT.SvwsClient;
+using SvwsIccImporter.Settings;
 
-namespace SvwsIccImporter.Service
+namespace SvwsIccImporter.SvwsClient
 {
     public class RestClientFactory : IRestClientFactory
     {

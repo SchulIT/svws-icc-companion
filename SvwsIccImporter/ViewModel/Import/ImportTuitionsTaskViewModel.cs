@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using SchulIT.IccImport.Models;
 using SvwsIccImporter.Extensions;
 using SchulIT.SvwsClient;
+using SvwsIccImporter.SvwsClient;
 
 namespace SvwsIccImporter.ViewModel.Import
 {

@@ -1,4 +1,4 @@
-﻿namespace SvwsIccImporter.Service
+﻿namespace SvwsIccImporter.IccImport
 {
     public interface IIccImporterConfigurator
     {
