@@ -1,0 +1,247 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Information & Communication Center",
+    "version": "2.4.0"
+  },
+  "paths": {
+    "/api/export/book/encryption_key": {
+      "get": {
+        "tags": [
+          "Notenmodul-Export"
+        ],
+        "operationId": "exportBookEncryptionKey",
+        "responses": {
+          "200": {
+            "description": "Erfolgreiche Anfrage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EncryptionKey"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Kein Authentifizierungstoken angegeben.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fehlerhafte Rechte.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Serverfehler"
+          }
+        }
+      }
+    },
+    "/api/export/book/summary": {
+      "get": {
+        "tags": [
+          "Notenmodul-Export"
+        ],
+        "operationId": "exportBookStudentSummary",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "section",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "student_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Erfolgreiche Anfrage.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Kein Authentifizierungstoken angegeben.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fehlerhafte Rechte.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Serverfehler"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "StudentSummaryRequest": {
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "section": {
+            "type": "integer"
+          },
+          "student_id": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "DerivationParams": {
+        "properties": {
+          "salt": {
+            "type": "string"
+          },
+          "iterations": {
+            "type": "integer"
+          },
+          "hash_algo": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EncryptedMasterKey": {
+        "properties": {
+          "ciphertext": {
+            "type": "string"
+          },
+          "iv": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "EncryptionKey": {
+        "properties": {
+          "derivation_params": {
+            "$ref": "#/components/schemas/DerivationParams"
+          },
+          "encrypted_master_key": {
+            "$ref": "#/components/schemas/EncryptedMasterKey"
+          }
+        },
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "type": {
+            "title": "Type of exception (optional).",
+            "type": "string",
+            "nullable": true,
+            "default": null
+          }
+        },
+        "type": "object"
+      },
+      "TuitionSummary": {
+        "properties": {
+          "tuition_id": {
+            "type": "string"
+          },
+          "subject_abbreviation": {
+            "type": "string"
+          },
+          "encrypted_grade": {
+            "type": "string"
+          },
+          "absent_lesson_count": {
+            "type": "integer"
+          },
+          "not_excused_lessons_count": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "StudentSummary": {
+        "properties": {
+          "student_id": {
+            "type": "string"
+          },
+          "absent_lesson_count": {
+            "type": "integer"
+          },
+          "not_excused_lesson_count": {
+            "type": "integer"
+          },
+          "tuition_summaries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TuitionSummary"
+            }
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "name": "X-Token",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Notenmodul-Export",
+      "description": "Notenmodul-Export"
+    }
+  ]
+}
