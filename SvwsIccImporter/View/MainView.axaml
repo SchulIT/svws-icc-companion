@@ -15,6 +15,7 @@
         <ui:FANavigationView PaneDisplayMode="Top" IsSettingsVisible="False" x:Name="NavigationView">
             <ui:FANavigationView.MenuItems>
                 <ui:FANavigationViewItem Content="Import" IconSource="Upload" Tag="{x:Type view:ImportPage}"></ui:FANavigationViewItem>
+                <ui:FANavigationViewItem Content="Export" IconSource="Download" Tag="{x:Type view:ExportPage}"></ui:FANavigationViewItem>
             </ui:FANavigationView.MenuItems>
 
             <ui:FANavigationView.FooterMenuItems>

@@ -24864,7 +24864,7 @@
           "required" : true
         },
         "responses" : {
-          "200" : {
+          "204" : {
             "description" : "Der Patch wurde erfolgreich integriert."
           },
           "400" : {

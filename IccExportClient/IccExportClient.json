@@ -72,7 +72,7 @@
             }
           },
           {
-            "name": "student_id",
+            "name": "studentId",
             "in": "query",
             "required": false,
             "schema": {
@@ -128,7 +128,7 @@
           "section": {
             "type": "integer"
           },
-          "student_id": {
+          "studentId": {
             "type": "string"
           }
         },
@@ -142,7 +142,7 @@
           "iterations": {
             "type": "integer"
           },
-          "hash_algo": {
+          "hashAlgo": {
             "type": "string"
           }
         },
@@ -161,10 +161,10 @@
       },
       "EncryptionKey": {
         "properties": {
-          "derivation_params": {
+          "derivationParams": {
             "$ref": "#/components/schemas/DerivationParams"
           },
-          "encrypted_master_key": {
+          "encryptedMasterKey": {
             "$ref": "#/components/schemas/EncryptedMasterKey"
           }
         },
@@ -184,38 +184,94 @@
         },
         "type": "object"
       },
+      "EncryptedGrade": {
+        "properties": {
+          "ciphertext": {
+            "type": "string"
+          },
+          "iv": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Conversion": {
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "TuitionSummary": {
         "properties": {
-          "tuition_id": {
+          "tuitionId": {
             "type": "string"
           },
-          "subject_abbreviation": {
+          "subjectAbbreviation": {
             "type": "string"
           },
-          "encrypted_grade": {
-            "type": "string"
+          "teacherAcronyms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
-          "absent_lesson_count": {
+          "teacherIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "encryptedGrade": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EncryptedGrade"
+              },
+              {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          },
+          "absentLessonCount": {
             "type": "integer"
           },
-          "not_excused_lessons_count": {
+          "notExcusedLessonCount": {
             "type": "integer"
+          },
+          "conversionMap": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Conversion"
+            },
+            "default": []
           }
         },
         "type": "object"
       },
       "StudentSummary": {
         "properties": {
-          "student_id": {
+          "studentId": {
             "type": "string"
           },
-          "absent_lesson_count": {
+          "absentLessonCount": {
             "type": "integer"
           },
-          "not_excused_lesson_count": {
+          "notExcusedLessonCount": {
             "type": "integer"
           },
-          "tuition_summaries": {
+          "comment": {
+            "type": "string",
+            "nullable": true
+          },
+          "tuitionSummaries": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TuitionSummary"

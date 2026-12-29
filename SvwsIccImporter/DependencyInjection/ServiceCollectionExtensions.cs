@@ -26,6 +26,8 @@ namespace SvwsIccImporter.DependencyInjection
             collection.AddSingleton<IHttpClientFactory, HttpClientFactory>();
             collection.AddSingleton<IIccImporterConfigurator, IccImporterConfigurator>();
             collection.AddSingleton<SchulIT.IccImport.IHttpClientFactory, IccImport.HttpClientFactory>();
+            collection.AddSingleton<IccExport.IHttpClientFactory, IccExport.HttpClientFactory>();
+            collection.AddSingleton<IccExport.IIccExportApiClientFactory, IccExport.IccExportApiClientFactory>();
             collection.AddSingleton<ILogger, NullLogger>();
             collection.AddSingleton<IIccImporter, IccImporter>();
             collection.AddSingleton<ICachedUnterrichtResolver, CachedUnterrichtResolver>();
@@ -38,6 +40,7 @@ namespace SvwsIccImporter.DependencyInjection
             collection.AddSingleton<SvwsViewModel>();
             collection.AddSingleton<AboutViewModel>();
             collection.AddSingleton<ImportViewModel>();
+            collection.AddSingleton<ExportViewModel>();
 
             collection.AddSingleton<IImportTaskViewModel, ImportGradesTaskViewModel>();
             collection.AddSingleton<IImportTaskViewModel, ImportGradeTeachersTaskViewModel>();
@@ -53,6 +56,7 @@ namespace SvwsIccImporter.DependencyInjection
             collection.AddSingleton<IImportTaskViewModel, ImportTuitionsTaskViewModel>();
 
             collection.AddSingleton<ImportPage>();
+            collection.AddSingleton<ExportPage>();
             collection.AddSingleton<AboutPage>();
             collection.AddSingleton<SettingsPage>();
             collection.AddSingleton<SplashScreen>();

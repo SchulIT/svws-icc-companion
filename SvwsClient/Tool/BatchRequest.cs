@@ -16,4 +16,16 @@ public class BatchRequest
 
         return result;
     }
+
+    public static async Task SendRequestAsync(IEnumerable<Func<Task>> requests, int batchSize = 50)
+    {
+        var numberOfBatches = (int)Math.Ceiling((double)requests.Count() / batchSize);
+
+        for (int i = 0; i < numberOfBatches; i++)
+        {
+            var requestsForCurrentBatch = requests.Skip(i * batchSize).Take(batchSize);
+            var tasks = requestsForCurrentBatch.Select(request => request()); 
+            await Task.WhenAll(tasks);
+        }
+    }
 }

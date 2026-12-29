@@ -49,6 +49,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\IccExportClient\IccExportClient.csproj" />
     <ProjectReference Include="..\SvwsClient\SvwsClient.csproj" />
   </ItemGroup>
 

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Net.Http;
-using SchulIT.SvwsClient;
+using SvwsClient;
 using SvwsIccImporter.Settings;
 
 namespace SvwsIccImporter.SvwsClient
@@ -17,7 +17,7 @@ namespace SvwsIccImporter.SvwsClient
         }
 
 
-        public SvwsRestClient GetClient()
+        public SvwsPatchClient GetClient()
         {
             if(string.IsNullOrEmpty(settingsManager.Settings.Svws.Server))
             {
@@ -37,9 +37,9 @@ namespace SvwsIccImporter.SvwsClient
             return GetClient(settingsManager.Settings.Svws.Server, httpClientFactory.CreateHttpClient(settingsManager.Settings.Svws.Username, settingsManager.Settings.Svws.Password, settingsManager.Settings.Svws.IgnoreCertificateWarnings));
         }
 
-        public SvwsRestClient GetClient(string baseUrl, HttpClient httpClient)
+        public SvwsPatchClient GetClient(string baseUrl, HttpClient httpClient)
         {
-            return new SvwsRestClient(baseUrl, httpClient)
+            return new SvwsPatchClient(baseUrl, httpClient)
             {
                 ReadResponseAsString = true
             };
