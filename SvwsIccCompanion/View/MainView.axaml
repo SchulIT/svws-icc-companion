@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:primitives="using:FluentAvalonia.UI.Controls.Primitives"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SvwsIccCompanion.View.MainView"
+        xmlns:ui="using:FluentAvalonia.UI.Controls"
+        xmlns:view="using:SvwsIccCompanion.View"
+        xmlns:vm="using:SvwsIccCompanion.ViewModel"
+        xmlns:viewModel="clr-namespace:SvwsIccCompanion.ViewModel"
+        xmlns:view1="clr-namespace:SvwsIccCompanion.View"
+        x:DataType="{x:Type viewModel:SvwsViewModel}"
+        Icon="/Assets/icon.ico"
+        Height="500" Width="900"
+        Title="SVWS ICC Companion">
+        <ui:FANavigationView PaneDisplayMode="Top" IsSettingsVisible="False" x:Name="NavigationView">
+            <ui:FANavigationView.MenuItems>
+                <ui:FANavigationViewItem Content="Import" IconSource="Upload" Tag="{x:Type view1:ImportPage}"></ui:FANavigationViewItem>
+                <ui:FANavigationViewItem Content="Export" IconSource="Download" Tag="{x:Type view1:ExportPage}"></ui:FANavigationViewItem>
+            </ui:FANavigationView.MenuItems>
+
+            <ui:FANavigationView.FooterMenuItems>
+                <ui:FANavigationViewItemHeader Content="{Binding SchoolName}"></ui:FANavigationViewItemHeader>
+                <ui:FANavigationViewItem Content="Einstellungen" IconSource="Settings" Tag="{x:Type view1:SettingsPage}"></ui:FANavigationViewItem>
+                <ui:FANavigationViewItem Content="Über" Tag="{x:Type view1:AboutPage}"></ui:FANavigationViewItem>
+            </ui:FANavigationView.FooterMenuItems>
+
+            <ui:FAFrame x:Name="ContentFrame"></ui:FAFrame>
+        </ui:FANavigationView>
+</Window>

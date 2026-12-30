@@ -1,0 +1,36 @@
+{
+    "GeneralSettings": {
+        "NetProjectPath": "SvwsIccCompanion.csproj",
+        "PackageName": {
+            "$type": "msbuild",
+            "property": "AssemblyName"
+        },
+        "AssemblyName": {
+            "$type": "msbuild",
+            "property": "AssemblyName"
+        },
+        "ApplicationName": "SVWS ICC Companion",
+        "Version": "1.2.0",
+        "Icon": "Assets/icon.png",
+        "Company": "SchulIT"
+    },
+    "LinuxSettings": {
+        "AppIcon": "Assets/icon.png",
+        "DesktopCategory": "Education",
+        "CreateBinSymlink": "True"
+    },
+    "Win32Settings": {
+        "InstallerIcon": "Assets/icon.png",
+        "CompanyFolder": "True",
+        "InstallerLicense": "../LICENSE",
+        "IncludeUninstaller": "True"
+    },
+    "MacOsSettings": {
+        "CreateBundle": true,
+        "BundleIdentifier": "com.SchulIT.SvwsIccCompanion",
+        "SigningCredentialsType": "AdHoc"
+    },
+    "PublishSettings": {
+        "ExtraBuildProperties": {}
+    }
+}

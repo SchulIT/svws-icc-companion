@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:SvwsIccCompanion.ViewModel"
+        xmlns:viewModel="clr-namespace:SvwsIccCompanion.ViewModel"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SvwsIccCompanion.View.SplashScreen"
+        x:DataType="viewModel:SplashScreenViewModel"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Icon="/Assets/icon.ico"
+        Height="250" Width="400"
+        Title="SVWS ICC Companion">
+        <DockPanel Margin="20">
+            <Grid DockPanel.Dock="Bottom">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ProgressBar Margin="0,8" IsEnabled="True" IsIndeterminate="True" />
+                <TextBlock Grid.Row="1" Text="{Binding ProgressText}" />
+            </Grid>
+
+
+            <Grid DockPanel.Dock="Top" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Image Source="/Assets/icon.png" Width="48" Height="48"
+                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
+
+                <Grid Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock FontSize="19">SVWS ICC Companion</TextBlock>
+                    <TextBlock Grid.Row="1">© SchulIT</TextBlock>
+                </Grid>
+            </Grid>
+        </DockPanel>
+</Window>
